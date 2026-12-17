@@ -1,18 +1,24 @@
-"""Write the entry for this make.fun bounty to /output/entry.txt."""
+"""2030 prediction entry: publish the single wholesome one-liner for judging."""
 
-import os
+from pathlib import Path
 
-ENTRY = "By 2030, my car will drive itself, my fridge will shop itself, and I'll still walk into a room and forget why."
-MAX_CHARS = 160
+PREDICTION_2030 = (
+    "By 2030, my car will drive itself, my fridge will shop itself, "
+    "and I'll still walk into a room and forget why."
+)
+PREDICTION_LIMIT = 160
 
 
-def main() -> None:
-    assert 1 <= len(ENTRY) <= MAX_CHARS, f"entry is {len(ENTRY)} chars"
-    assert ENTRY == ENTRY.strip(), "entry must not carry padding"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+def publish_prediction() -> None:
+    """Validate the prediction, then place it where the harness reads it."""
+    if not 1 <= len(PREDICTION_2030) <= PREDICTION_LIMIT:
+        raise ValueError(f"prediction runs {len(PREDICTION_2030)} characters")
+    if PREDICTION_2030 != PREDICTION_2030.strip() or "\n" in PREDICTION_2030:
+        raise ValueError("prediction must stay one clean line, unpadded")
+    destination = Path("/output/entry.txt")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(PREDICTION_2030, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    publish_prediction()
